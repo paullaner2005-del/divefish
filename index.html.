@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062b40">
+<title>DiveFish</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #061d2b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 24px 20px;
+  background: #083c55;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #50d9e8;
+}
+
+header p { color: #c4e6ed; }
+
+main {
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+}
+
+h2 { color: #50d9e8; }
+
+input {
+  width: 100%;
+  padding: 17px;
+  border-radius: 12px;
+  border: 2px solid #50d9e8;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #087c99;
+  color: white;
+  border: none;
+  padding: 17px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.camera {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 25px;
+  background: #087c99;
+}
+
+#photoInput { display: none; }
+
+#preview {
+  display: none;
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.fish {
+  background: #10394b;
+  padding: 17px;
+  margin: 12px 0;
+  border-radius: 14px;
+  border: 1px solid #236075;
+}
+
+.fish h3 { color: #50d9e8; }
+
+.fish button { width: 100%; }
+
+.details {
+  display: none;
+  background: #16485b;
+  padding: 18px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9abdc8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🐠 DiveFish</h1>
+  <p>Discover the Mediterranean underwater world</p>
+</header>
+
+<main>
+
+<h2>Identify a Fish</h2>
+
+<label class="camera" for="photoInput">
+  <button type="button" class="camera">
+    📷 Take a Fish Photo
+  </button>
+</label>
+
+<input
+  type="file"
+  id="photoInput"
+  accept="image/*"
+  capture="environment"
+>
+
+<img id="preview" alt="Your fish photo">
+
+<p id="photoMessage"></p>
+
+<h2>Fish Database</h2>
+
+<input
+  type="search"
+  id="search"
+  placeholder="Search for a fish..."
+>
+
+<div id="fishList"></div>
+
+<div id="details" class="details"></div>
+
+</main>
+
+<footer>
+  DiveFish © 2026<br>
+  Explore. Discover. Protect.
+</footer>
+
+<script>
+
+const fishes = [
+  {
+    name: "European Sea Bass",
+    scientific: "Dicentrarchus labrax",
+    habitat: "Coastal waters and rocky reefs",
+    size: "Up to 100 cm",
+    description: "A predatory fish commonly found in the Mediterranean."
+  },
+  {
+    name: "Common Octopus",
+    scientific: "Octopus vulgaris",
+    habitat: "Rocky seabeds and caves",
+    size: "Up to 1 metre arm span",
+    description: "An intelligent animal that can change its colour."
+  },
+  {
+    name: "Mediterranean Grouper",
+    scientific: "Epinephelus marginatus",
+    habitat: "Rocky reefs and underwater caves",
+    size: "Up to 150 cm",
+    description: "A large reef fish with a powerful body."
+  },
+  {
+    name: "Red Mullet",
+    scientific: "Mullus barbatus",
+    habitat: "Sandy and muddy seabeds",
+    size: "Up to 30 cm",
+    description: "Recognisable by its barbels under the chin."
+  },
+  {
+    name: "Ornate Wrasse",
+    scientific: "Thalassoma pavo",
+    habitat: "Shallow rocky reefs",
+    size: "Up to 25 cm",
+    description: "A colourful fish with bright blue and green markings."
+  },
+  {
+    name: "Salema",
+    scientific: "Sarpa salpa",
+    habitat: "Seagrass meadows",
+    size: "Up to 50 cm",
+    description: "A silvery fish with golden horizontal stripes."
+  },
+  {
+    name: "Dusky Grouper",
+    scientific: "Epinephelus marginatus",
+    habitat: "Rocky Mediterranean reefs",
+    size: "Up to 150 cm",
+    description: "A protected Mediterranean reef fish."
+  },
+  {
+    name: "Mediterranean Moray",
+    scientific: "Muraena helena",
+    habitat: "Rocky crevices and caves",
+    size: "Up to 150 cm",
+    description: "An eel with a long body and distinctive markings."
+  }
+];
+
+const fishList = document.getElementById("fishList");
+const search = document.getElementById("search");
+const details = document.getElementById("details");
+
+function displayFishes(query = "") {
+  fishList.innerHTML = "";
+
+  const results = fishes.filter(fish =>
+    fish.name.toLowerCase().includes(query.toLowerCase()) ||
+    fish.scientific.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (results.length === 0) {
+    fishList.innerHTML = "<p>No fish found.</p>";
+    return;
+  }
+
+  results.forEach((fish, index) => {
+    const card = document.createElement("div");
+    card.className = "fish";
+
+    const title = document.createElement("h3");
+    title.textContent = "🐟 " + fish.name;
+
+    const scientific = document.createElement("p");
+    scientific.textContent = fish.scientific;
+
+    const button = document.createElement("button");
+    button.textContent = "View fish details";
+    button.onclick = () => showDetails(fish);
+
+    card.append(title, scientific, button);
+    fishList.appendChild(card);
+  });
+}
+
+function showDetails(fish) {
+  details.style.display = "block";
+
+  details.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.textContent = fish.name;
+
+  const scientific = document.createElement("p");
+  scientific.textContent = "Scientific name: " + fish.scientific;
+
+  const habitat = document.createElement("p");
+  habitat.textContent = "Habitat: " + fish.habitat;
+
+  const size = document.createElement("p");
+  size.textContent = "Size: " + fish.size;
+
+  const description = document.createElement("p");
+  description.textContent = fish.description;
+
+  details.append(title, scientific, habitat, size, description);
+
+  details.scrollIntoView({ behavior: "smooth" });
+}
+
+search.addEventListener("input", () => {
+  displayFishes(search.value);
+});
+
+document.getElementById("photoInput")
+.addEventListener("change", event => {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const preview = document.getElementById("preview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  document.getElementById("photoMessage").textContent =
+    "Photo loaded! Automatic AI identification will be added in the next version.";
+
+});
+
+displayFishes();
+
+</script>
+
+</body>
+</html>
