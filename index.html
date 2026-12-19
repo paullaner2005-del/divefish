@@ -121,12 +121,11 @@ footer {
 
 <h2>Identify a Fish</h2>
 
-<label class="camera" for="photoInput">
-  <button type="button" class="camera">
-    📷 Take a Fish Photo
-  </button>
-</label>
-
+<button class="camera" type="button"
+onclick="document.getElementById('photoInput').click()">
+  📷 Take a Fish Photo
+</button>
+  
 <input
   type="file"
   id="photoInput"
