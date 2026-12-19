@@ -67,7 +67,13 @@ button {
   background: #087c99;
 }
 
-#photoInput { display: none; }
+#photoInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 
 #preview {
   display: none;
